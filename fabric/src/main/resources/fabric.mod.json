@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "companion",
+  "version": "${version}",
+  "name": "Companion",
+  "description": "A player-like companion that follows you, fights for you, eats when hungry, avoids lava and cliffs, chops trees, mines stone and diamonds, farms crops, and obeys orders through a control screen or commands.",
+  "authors": ["Example"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.companion.CompanionFabricMod"],
+    "client": ["com.example.companion.CompanionFabricClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

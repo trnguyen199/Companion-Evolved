@@ -1,0 +1,58 @@
+plugins {
+    id 'dev.architectury.loom' version '1.7.435' apply false
+    id 'architectury-plugin' version '3.4.162'
+    id 'com.gradleup.shadow' version '8.3.5' apply false
+}
+
+architectury {
+    minecraft = project.minecraft_version
+}
+
+allprojects {
+    group = rootProject.maven_group
+    version = rootProject.mod_version
+}
+
+subprojects {
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
+    apply plugin: 'maven-publish'
+
+    base {
+        archivesName = "${rootProject.archives_base_name}-${project.name}"
+    }
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.architectury.dev/' }
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
+        maven { url = 'https://maven.minecraftforge.net/' }
+    }
+
+    dependencies {
+        minecraft "net.minecraft:minecraft:${rootProject.minecraft_version}"
+        mappings loom.layered {
+            it.mappings("net.fabricmc:yarn:${rootProject.yarn_mappings}:v2")
+            if (rootProject.enabled_platforms.split(',').contains('neoforge')
+                    && project.name != 'forge') {
+                it.mappings("dev.architectury:yarn-mappings-patch-neoforge:${rootProject.neoforge_yarn_patch}")
+            }
+        }
+    }
+
+    java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.toVersion(rootProject.java_version)
+        targetCompatibility = JavaVersion.toVersion(rootProject.java_version)
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = rootProject.java_version.toInteger()
+        it.options.encoding = 'UTF-8'
+    }
+}

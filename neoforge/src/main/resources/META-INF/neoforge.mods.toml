@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="companion"
+version="${version}"
+displayName="Companion"
+authors="Example"
+description='''
+A player-like companion that follows you, fights for you, eats when hungry, avoids lava and cliffs, chops trees, mines stone and diamonds, farms crops, and obeys orders through a control screen or commands.
+'''
+
+[[dependencies.companion]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.companion]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"

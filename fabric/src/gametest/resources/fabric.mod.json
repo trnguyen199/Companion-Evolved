@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "companion_test",
+  "version": "1.0.0",
+  "name": "Companion Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.example.companion.CompanionGameTests", "com.example.companion.CompanionStorageGameTests", "com.example.companion.CompanionFarmGameTests"],
+    "client": ["com.example.companion.VisualQaClient"]
+  },
+  "depends": {
+    "companion": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}
